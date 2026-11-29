@@ -8,6 +8,10 @@ date: '2025-03-09'
 thumb_image: images/deno_tests_sm.png
 image: images/deno_tests_b.png
 layout: post
+tags:
+  - deno
+  - typescript
+  - testing
 ---
 
 When writing tests, it's common to want to run the same test with different inputs. This is called parameterized testing, and it's a great way to ensure that your code behaves correctly under different conditions.

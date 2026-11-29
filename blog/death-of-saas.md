@@ -7,6 +7,9 @@ date: '2026-02-18'
 thumb_image: images/is-saas-dead-yet-sm.jpg
 image: images/is-saas-dead-yet.jpg
 layout: post
+tags:
+  - saas
+  - ai coding
 ---
 
 There's a meme going around in tech and finance circles that goes something like this:

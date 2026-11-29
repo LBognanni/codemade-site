@@ -8,6 +8,8 @@ date: '2020-10-25'
 thumb_image: images/nighttimeupdates_thumb.jpg
 image: images/nighttimeupdates.jpg
 layout: post
+tags:
+  - windows
 ---
 
 So your computer starts on its own after you put it to sleep or even after you turn it off. Maybe it does so immediately or maybe it waits for a few minutes or hours. But you feel like you can't trust it anymore: there's few things more unsettling than being woken up by the bright light of your screen in the middle of the night. Well here is my comprehensive list of things to check (and to turn off!) to prevent this from happening again.

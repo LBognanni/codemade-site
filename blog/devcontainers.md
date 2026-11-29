@@ -7,6 +7,9 @@ date: '2020-10-10'
 thumb_image: images/vscode-docker-jekyll_thumb.png
 image: images/vscode-docker-jekyll.png
 layout: post
+tags:
+  - docker
+  - developer tools
 ---
 
 One of the best features in VS Code, and my personal favourite is called [Remote Containers](https://code.visualstudio.com/docs/remote/containers). 

@@ -8,7 +8,7 @@ thumb_image: images/axes-mixing-desk.svg
 image: images/axes-mixing-desk.svg
 social_image: images/axes-mixing-desk.png
 layout: post
-tags: 
+tags:
   - ai coding
 ---
 

@@ -1,0 +1,14 @@
+---
+layout: blog
+pagination:
+  data: collections.blogTags
+  size: 1
+  alias: tagGroup
+  addAllPagesToCollections: true
+permalink: "/blog/tags/{{ tagGroup.name | slugify }}/"
+eleventyComputed:
+  title: "Posts filed under {{ tagGroup.name }}"
+  description: "CodeMade blog posts filed under {{ tagGroup.name }}."
+---
+
+<a href="/blog/">Back to all blog posts</a>

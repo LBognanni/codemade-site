@@ -7,6 +7,8 @@ date: '2024-11-25'
 thumb_image: images/blocks_sm.png
 image: images/blocks.png
 layout: post
+tags:
+  - web development
 ---
 
 The last time I seriously worked with CSS was back when Firefox was still a relevant browser (😢), and Internet Explorer 11 was _just_ on its way out.

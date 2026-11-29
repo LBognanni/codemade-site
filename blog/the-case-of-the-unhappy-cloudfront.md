@@ -7,8 +7,10 @@ date: '2024-06-29'
 thumb_image: images/cloudfront-is-not-happy.png
 image: images/cloudfront-is-not-happy.png
 layout: post
-tags: 
-  - aws
+tags:
+  - debugging
+  - terraform
+  - web development
 ---
 
 For fun, and as a learning experience, I'm building a very simple comment system for this blog.

@@ -7,6 +7,9 @@ date: '2023-12-16'
 thumb_image: images/nowindow_small.jpg
 image: images/nowindow.png
 layout: post
+tags:
+  - debugging
+  - windows
 ---
 
 One small annoyance I contend with everyday is links opening in the "wrong" browser. See, I use different browsers for different purposes.

@@ -7,6 +7,10 @@ date: '2026-09-27'
 thumb_image: images/gitplume-on-rust-sm.jpg
 image: images/gitplume-on-rust.jpg
 layout: post
+tags:
+  - gitplume
+  - ai coding
+  - developer tools
 ---
 
 > "Rust is *amazing* if you never, ever, *ever* have to look at it yourself."

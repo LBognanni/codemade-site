@@ -7,8 +7,11 @@ date: '2026-08-06'
 thumb_image: images/little-agents-sm.jpg
 image: images/little-agents.jpg
 layout: post
-tags: 
+tags:
   - ai coding
+  - vibelets
+  - product announcements
+  - web development
 ---
 
 I've added a new section to the homepage - [Vibelets!](https://codemade.net/#vibelets) 

@@ -7,6 +7,10 @@ date: '2025-02-11'
 thumb_image: images/typescript-landscape_sm.jpg
 image: images/typescript-landscape.jpg
 layout: post
+tags:
+  - deno
+  - typescript
+  - web development
 ---
 
 As a longtime .net developer, I've always preferred languages with strong typing. I find that I can reason about the code much better if I understand what data structures are required by a function call, and what it will return.

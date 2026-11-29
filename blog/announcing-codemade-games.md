@@ -7,6 +7,9 @@ date: '2025-01-07'
 thumb_image: images/gamey-bg.png
 image: images/gamey-bg.png
 layout: post
+tags:
+  - web development
+  - product announcements
 ---
 
 <div class="callout">

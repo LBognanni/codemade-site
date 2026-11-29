@@ -8,9 +8,8 @@
   image: images/given-when-then.webp
   layout: post
   tags:
-    - AI Coding
-    - Testing
-    - Technical writing
+    - ai coding
+    - testing
 ---
 
 It's fascinating how much AI has changed the job of a software engineer in just a year. We've gone from fancy tab-tab-tab autocomplete to do-it-all software factories at the extreme. (btw, does anyone know someone who wrote a software factory that produced an actual successful application that is not _the software factory itself?_)

@@ -7,6 +7,10 @@ date: '2026-09-22'
 thumb_image: images/gitpane-sm.jpg
 image: images/gitpane.jpg
 layout: post
+tags:
+  - gitplume
+  - developer tools
+  - product announcements
 ---
 
 > **Update (September 2026):** GitPane has been rewritten in Rust and renamed to **GitPlume**. [Read about the migration](/blog/gitplume-migrated-to-rust/) or grab it from [gitplume.dev](https://gitplume.dev). The instructions below refer to the original Python version.

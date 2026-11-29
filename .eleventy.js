@@ -118,6 +118,14 @@ export default function(eleventyConfig) {
   eleventyConfig.addCollection("posts", function(collectionApi) {
     return collectionApi.getFilteredByGlob("blog/**/*.md");
   });
+  eleventyConfig.addCollection("blogTags", function(collectionApi) {
+    const posts = collectionApi.getFilteredByGlob("blog/**/*.md");
+    const tags = [...new Set(posts.flatMap(post => post.data.tags || []))].sort();
+    return tags.map(name => ({
+      name,
+      posts: posts.filter(post => (post.data.tags || []).includes(name))
+    }));
+  });
 
   // Pages that get a markdown twin for LLMs (see utils/llms.js)
   eleventyConfig.addPlugin(llmsPlugin);

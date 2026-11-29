@@ -9,6 +9,10 @@ image: images/little-agents.jpg
 layout: post
 tags:
   - ai coding
+  - vibelets
+  - product announcements
+  - terraform
+  - developer tools
 ---
 
 There are two new additions to the [Vibelets](https://codemade.net/#vibelets) collection!

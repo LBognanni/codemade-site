@@ -7,6 +7,11 @@ date: '2026-05-11'
 thumb_image: /images/email-webhook-2026.jpg
 image: /images/email-webhook.png
 layout: post
+tags:
+  - email-webhook
+  - saas
+  - automation
+  - product updates
 ---
 
 [Email-webhook](https://email-webhook.com) the service I built to let you receive emails in your own applications, has been running smoothly for a while now.

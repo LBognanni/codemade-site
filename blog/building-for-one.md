@@ -7,6 +7,9 @@ date: '2026-02-16'
 thumb_image: images/fasttab-hero.jpg
 image: images/fasttab-hero.jpg
 layout: post
+tags:
+  - ai coding
+  - personal software
 ---
 
 [⚡️ FastTab](https://github.com/LBognanni/fasttab) solves a very specific problem: the "Gallery" view of the built-in task switcher in the Plasma desktop environment is slightly too slow for my liking on X11. Sometimes it will take up to a second to open, which is way too long for a feature that I use constantly. 

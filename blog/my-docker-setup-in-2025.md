@@ -8,6 +8,9 @@ date: '2025-03-15'
 thumb_image: images/dockers_sd_s.png
 image: images/dockers.png
 layout: post
+tags:
+  - docker
+  - web development
 ---
 
 The beauty of simplicity has become my north star for hosting web applications. Despite working with complex cloud architectures professionally, I've chosen a straightforward Docker stack for my personal projects. As a solo maintainer, I need something manageable without breaking the bank.

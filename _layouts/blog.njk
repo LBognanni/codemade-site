@@ -6,7 +6,8 @@ layout: body
 
   <h1 class="section-label">{{ heading or title }}</h1>
   <div class="blog-grid">
-    {% for post in collections.posts | reverse %}
+    {% set listing_posts = tagGroup.posts or collections.posts %}
+    {% for post in listing_posts | reverse %}
     <a href="{{ post.url | relativeUrl }}" class="blog-card">
       {% if post.data.thumb_image | isNotEmpty %}
       <div class="blog-card-img">

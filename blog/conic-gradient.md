@@ -7,6 +7,7 @@ date: '2021-05-24'
 thumb_image: images/conic-gradient-thumb.jpg
 image: images/conic-gradient.jpg
 layout: post
+tags: []
 ---
 
 Recently, I have been working on adding support for conic gradient (or conical gradients, as some say) to [Clock](/clock/). Now, Clock uses GdiPlus, or the `System.Drawing` namespace in C# to do all of its drawing. My aim was to replicate the `conic-gradient()` [CSS function](https://developer.mozilla.org/en-US/docs/Web/CSS/conic-gradient()).

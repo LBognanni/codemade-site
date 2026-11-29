@@ -7,6 +7,9 @@ date: '2026-01-18'
 thumb_image: images/deno-sqlite-ws.png
 image: images/deno-sqlite-ws.png
 layout: post
+tags:
+  - deno
+  - docker
 ---
 
 Deno's built-in SQLite module is a fantastic way to integrate a lightweight database into your Deno applications.

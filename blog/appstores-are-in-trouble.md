@@ -7,6 +7,9 @@ date: '2026-04-02'
 thumb_image: images/app-stores-sm.jpg
 image: images/app-stores.jpg
 layout: post
+tags:
+  - ai coding
+  - personal software
 ---
 
 Google's announcement of the [new developer verification process for android developers](https://android-developers.googleblog.com/2026/03/android-developer-verification-rolling-out-to-all-developers.html) and especially the incredibly cumbersome "[advanced flow](https://android-developers.googleblog.com/2026/03/android-developer-verification.html)" required to sideload unverified apps left a bad taste in my mouth.

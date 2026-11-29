@@ -7,6 +7,9 @@ date: '2025-01-21'
 thumb_image: images/vms_sm.jpg
 image: images/vms.jpg
 layout: post
+tags:
+  - docker
+  - windows
 ---
 
 Docker is an essential tool for developers. It allows you to run applications in isolated containers, making it easy to manage dependencies and run the same code in different environments. 

@@ -7,6 +7,10 @@ date: '2026-11-29'
 thumb_image: images/gitplume-on-rust-sm.jpg
 image: images/gitplume-on-rust.jpg
 layout: post
+tags:
+  - gitplume
+  - developer tools
+  - product updates
 ---
 
 [GitPlume](https://gitplume.dev) is my very own command line git companion: a comfy sidekick for your coding agent of choice, so you can monitor what the agent is doing, and generally navigate the repo in a nice text-based UI.

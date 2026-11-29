@@ -7,6 +7,9 @@ date: '2026-11-13'
 thumb_image: images/cozypc_sm.webp
 image: images/cozypc.webp
 layout: post
+tags:
+  - ai coding
+  - personal software
 ---
 
 ## A story about moving homes

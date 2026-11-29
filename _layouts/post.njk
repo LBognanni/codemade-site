@@ -20,6 +20,11 @@ layout: body
   <div class="post-page-content">
     {{ content | safe }}
   </div>
+  {% if tags | length %}
+  <p class="post-filed-under">
+    Filed under {% for tag in tags %}<a href="/blog/tags/{{ tag | slugify }}/" rel="tag">{{ tag | escape }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+  </p>
+  {% endif %}
   {% set previous_post = collections.posts | getPreviousCollectionItem(page) %}
   {% set next_post = collections.posts | getNextCollectionItem(page) %}
   {% if previous_post or next_post %}

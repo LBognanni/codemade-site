@@ -8,6 +8,11 @@ date: '2025-03-22'
 thumb_image: images/email-webhook.png
 image: images/email-webhook.png
 layout: post
+tags:
+  - email-webhook
+  - saas
+  - automation
+  - product announcements
 ---
 
 

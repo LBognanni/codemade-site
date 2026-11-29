@@ -7,6 +7,10 @@ date: "2026-07-11"
 thumb_image: /images/email-webhook-safer.jpg
 image: /images/email-webhook-safer.png
 layout: post
+tags:
+  - email-webhook
+  - automation
+  - product updates
 ---
 
 [Email-webhook](https://email-webhook.com) lets you receive emails straight into
