@@ -1,5 +1,6 @@
 // A standalone image with a Markdown title becomes a captioned figure:
 // ![Accessible description](/image.png "Visible caption")
+// Captions support inline Markdown, including [links](https://example.com).
 export default function markdownFigures(md) {
   md.core.ruler.after('inline', 'figures', state => {
     const tokens = state.tokens;
@@ -24,10 +25,10 @@ export default function markdownFigures(md) {
       close.tag = 'figure';
 
       const captionOpen = new state.Token('figcaption_open', 'figcaption', 1);
-      const captionText = new state.Token('text', '', 0);
-      captionText.content = caption;
       const captionInline = new state.Token('inline', '', 0);
-      captionInline.children = [captionText];
+      captionInline.content = caption;
+      captionInline.children = [];
+      md.inline.parse(caption, md, state.env, captionInline.children);
       const captionClose = new state.Token('figcaption_close', 'figcaption', -1);
       tokens.splice(i + 2, 0, captionOpen, captionInline, captionClose);
     }
