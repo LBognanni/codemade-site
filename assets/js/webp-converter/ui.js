@@ -1,5 +1,8 @@
 import { boundPan, fitScale, outputSize, zoomAround } from './geometry.js';
+import { describeOutput } from './output.js';
 import { applyFilters, LEVELS } from './pixels.js';
+
+const PNG_FALLBACK = 'This browser can’t encode WebP, so the output is PNG.';
 
 (() => {
   const $ = id => document.getElementById(id);
@@ -15,7 +18,7 @@ import { applyFilters, LEVELS } from './pixels.js';
   };
   const state = {
     file:null, img:null, w:0, h:0, origUrl:null,
-    webpBlob:null, webpUrl:null, outW:0, outH:0,
+    output:null,
     scale:100, gen:0, procKey:null, procCanvas:null, timer:null
   };
   const view = { s:1, tx:0, ty:0, fitted:true };
@@ -33,6 +36,14 @@ import { applyFilters, LEVELS } from './pixels.js';
     img.onload = () => {
       if (state.origUrl) URL.revokeObjectURL(state.origUrl);
       Object.assign(state, { file, img, w: img.naturalWidth, h: img.naturalHeight, origUrl: url, procKey:null, procCanvas:null });
+      if (state.output) URL.revokeObjectURL(state.output.url);
+      state.output = null;
+      els.imgR.removeAttribute('src');
+      els.tagR.innerHTML = '<b>WebP</b>';
+      els.stats.textContent = '';
+      els.dl.textContent = 'Download WebP';
+      els.dl.disabled = true;
+      els.dlNote.textContent = '';
       els.imgL.src = url;
       els.imgL.style.width = els.imgR.style.width = state.w + 'px';
       els.imgL.style.height = els.imgR.style.height = state.h + 'px';
@@ -139,56 +150,57 @@ import { applyFilters, LEVELS } from './pixels.js';
   function scheduleEncode(delay = 180){
     if (!state.img) return;
     clearTimeout(state.timer);
-    els.busy.classList.add('on');
-    state.timer = setTimeout(encode, delay);
-  }
-
-  async function encode(){
     const gen = ++state.gen;
     els.busy.classList.add('on');
+    state.timer = setTimeout(() => encode(gen), delay);
+  }
+
+  async function encode(gen){
     await nextFrame();
     if (gen !== state.gen) return;
     let canvas;
     try { canvas = getProcessed(); }
     catch (err) { els.busy.classList.remove('on'); showWarn('Processing failed: ' + err.message); return; }
-    const q = +els.quality.value / 100;
-    const blob = await new Promise(r => canvas.toBlob(r, 'image/webp', q));
+    const quality = +els.quality.value;
+    const blob = await new Promise(r => canvas.toBlob(r, 'image/webp', quality / 100));
     if (gen !== state.gen) return;
     els.busy.classList.remove('on');
     if (!blob) { showWarn('Encoding failed — the image may be too large for this browser.'); return; }
-    if (blob.type !== 'image/webp') {
-      showWarn('This browser can’t encode WebP (Safari falls back to PNG). Please use Chrome, Edge or Firefox.');
-    } else if (els.warn.textContent.startsWith('This browser')) showWarn('');
+    const info = describeOutput(blob.type, state.file.name);
+    if (!info) { showWarn('The browser returned an unsupported image format.'); return; }
+    const isPng = blob.type === 'image/png';
+    if (isPng) showWarn(PNG_FALLBACK);
+    else if (els.warn.textContent === PNG_FALLBACK) showWarn('');
 
-    if (state.webpUrl) URL.revokeObjectURL(state.webpUrl);
-    state.webpBlob = blob; state.webpUrl = URL.createObjectURL(blob);
-    state.outW = canvas.width; state.outH = canvas.height;
-    els.imgR.src = state.webpUrl;
+    const url = URL.createObjectURL(blob);
+    if (state.output) URL.revokeObjectURL(state.output.url);
+    state.output = { url, filename: info.filename };
+    els.imgR.src = url;
+    els.dl.textContent = `Download ${info.label}`;
     els.dl.disabled = false;
-    renderStats();
+    renderStats(info.label, blob.size, canvas.width, canvas.height, isPng ? null : quality);
   }
 
-  function renderStats(){
-    const o = state.file.size, n = state.webpBlob.size;
+  function renderStats(label, n, width, height, quality){
+    const o = state.file.size;
     const ratio = n / o;
     const saved = (1 - ratio) * 100;
     const cls = saved >= 0 ? 'good' : 'bad';
     const savedTxt = saved >= 0 ? `${saved.toFixed(1)}% smaller` : `${(-saved).toFixed(1)}% larger`;
     els.stats.innerHTML =
       `<div class="chip">Original <b>${fmtBytes(o)}</b> · ${state.w}×${state.h}</div>` +
-      `<div class="chip">WebP <b>${fmtBytes(n)}</b> · ${state.outW}×${state.outH}</div>` +
+      `<div class="chip">${label} <b>${fmtBytes(n)}</b> · ${width}×${height}</div>` +
       `<div class="chip ${cls}"><b>${savedTxt}</b></div>`;
-    els.tagR.innerHTML = `<b>WebP</b> · q${els.quality.value} · ${fmtBytes(n)}` +
-      (state.outW !== state.w ? ` · ${state.outW}×${state.outH}` : '');
+    els.tagR.innerHTML = `<b>${label}</b>${quality === null ? '' : ` · q${quality}`} · ${fmtBytes(n)}` +
+      (width !== state.w || height !== state.h ? ` · ${width}×${height}` : '');
   }
 
   /* ---------- download ---------- */
   els.dl.addEventListener('click', () => {
-    if (!state.webpBlob) return;
-    const base = (state.file.name || 'image').replace(/\.[^.]+$/, '') || 'image';
-    const filename = base + '.webp';
+    if (!state.output) return;
+    const { url, filename } = state.output;
     const a = document.createElement('a');
-    a.href = state.webpUrl; a.download = filename;
+    a.href = url; a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     els.dlNote.textContent = 'Downloading ' + filename;
   });

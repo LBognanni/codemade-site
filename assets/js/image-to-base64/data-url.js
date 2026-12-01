@@ -1,8 +1,8 @@
 export function svgToDataUrl(svgText) {
-    const payload = svgText
+    const payload = encodeURIComponent(svgText)
         .replace(/'/g, '%27')
-        .replace(/\r/g, '')
-        .replace(/\n/g, '');
+        .replace(/\(/g, '%28')
+        .replace(/\)/g, '%29');
 
     return 'data:image/svg+xml,' + payload;
 }
