@@ -4,21 +4,23 @@ fullscreen: true
 analytics: false
 title: webjq
 subtitle: >-
-  Run jq filters on JSON in your browser.
+  Paste JSON and run jq in your browser without saving a file.
 keywords: webjq, jq playground, jq online, JSON query, NDJSON, vibelet
 about: >-
-  Use webjq to query, reshape, and format JSON without uploading it. Paste a single
-  document or a stream of documents, then run a filter to see the result beside the input.
+  Edit the sample or paste your own JSON into **JSON input**, then paste or type a jq
+  filter and click **Run**. For example, if you’d normally run
+  `jq '.books[].title' data.json`, enter just `.books[].title` in webjq.
+  The result appears beside the input, ready to copy. There’s no file to save or upload.
 
 
-  Load the sample to try it out, or open **Supported filters** for examples and the jq
-  features this browser implementation supports. The last accepted input (under 2 million
-  characters), filter, options, and recent filters are kept in this browser’s local storage.
+  webjq runs a subset of [jq, the command-line JSON tool](https://jqlang.org/).
+  Open **Supported filters** for examples and the available jq features. The last valid
+  JSON you ran (under 2 million characters), filter, options, and recent filters are kept
+  in this browser’s local storage.
 ---
 <style>
   .webjq { height: 100%; background: var(--bg); font-size: 14px; }
   .webjq .workspace { height: 100%; display: flex; flex-direction: column; }
-  .webjq section[hidden] { display: none; }
   .webjq :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .webjq button, .webjq summary {
     min-height: 44px; padding: 0 14px; border: 1px solid var(--border-bright);
@@ -32,27 +34,14 @@ about: >-
   .webjq button.primary:hover { box-shadow: 0 0 24px var(--accent-glow); }
   .webjq button.small, .webjq summary { min-height: 36px; font-size: 13px; }
 
-  .webjq .paste {
-    max-width: 800px; margin: 0 auto; padding: clamp(18px, 4vw, 40px);
-    display: flex; flex-direction: column; gap: 12px;
-  }
-  .webjq .paste h2 { font-size: 1.25rem; }
-  .webjq .paste textarea {
-    min-height: 220px; width: 100%; resize: vertical; white-space: pre;
-    border: 1px solid var(--border-bright); border-radius: 10px; padding: 14px; tab-size: 2;
-  }
-  .webjq .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .webjq .hint, .webjq .empty { color: var(--text-muted); }
-  .webjq .hint { font-size: 13px; }
-  .webjq .msg, .webjq .e { color: var(--accent-rose); }
-  .webjq .msg:empty { display: none; }
+  .webjq .empty { color: var(--text-muted); }
+  .webjq .e { color: var(--accent-rose); }
 
-  .webjq .toolbar, .webjq .bar, .webjq .pane-header {
+  .webjq .bar, .webjq .pane-header {
     display: flex; gap: 10px; align-items: center;
     background: var(--bg-card); border-bottom: 1px solid var(--border);
   }
-  .webjq .toolbar { position: relative; justify-content: space-between; padding: 8px 16px; }
-  .webjq .bar { padding: 10px 16px; flex-wrap: wrap; }
+  .webjq .bar { position: relative; padding: 10px 16px; flex-wrap: wrap; }
   .webjq .cmdwrap {
     flex: 1 1 270px; min-width: 0; display: flex; align-items: center; gap: 10px;
     min-height: 44px; padding: 0 12px; border: 1px solid var(--border-bright);
@@ -77,13 +66,13 @@ about: >-
   .webjq .pane-header {
     min-height: 46px; padding: 4px 16px; font-size: 13px; color: var(--text-muted);
   }
-  .webjq .pane-header b { color: var(--text); }
+  .webjq .pane-header b, .webjq .pane-header label { color: var(--text); font-weight: 700; }
   .webjq .pane-header button { margin-inline-start: auto; }
-  .webjq pre {
-    flex: 1; overflow: auto; padding: 16px; background: var(--bg);
+  .webjq pre, .webjq textarea {
+    flex: 1; min-height: 0; overflow: auto; padding: 16px; background: var(--bg);
     font-size: 13px; white-space: pre; word-break: normal; tab-size: 2;
   }
-  .webjq pre:focus-visible { outline-offset: -2px; }
+  .webjq pre:focus-visible, .webjq textarea:focus-visible { outline-offset: -2px; }
   .webjq .k { color: var(--accent); }
   .webjq .s { color: var(--accent-mint); }
   .webjq .n { color: var(--accent-blue); }
@@ -113,22 +102,20 @@ about: >-
   }
 </style>
 
-<div class="webjq vibelet-compact">
-  <section class="paste" id="paste" aria-labelledby="paste-heading">
-    <h2 id="paste-heading">Paste some JSON</h2>
-    <p id="json-hint" class="hint">Paste one document or several, including newline-delimited JSON. The last input can be restored from this browser’s local storage.</p>
-    <textarea id="json" aria-label="JSON input" aria-describedby="json-hint" spellcheck="false" autocomplete="off" placeholder='{"hello": "world"}'></textarea>
-    <div class="row">
-      <button class="primary" id="go" type="button">Continue</button>
-      <button id="sample" type="button">Load sample</button>
-      <span class="hint">Ctrl/⌘ + Enter to continue</span>
-    </div>
-    <p class="msg" id="pmsg" role="alert"></p>
-  </section>
-
-  <section class="workspace" id="work" aria-label="Run jq" hidden>
-    <div class="toolbar">
-      <button class="small" id="edit" type="button">← Edit JSON</button>
+<div class="webjq">
+  <section class="workspace" aria-label="Run jq">
+    <form class="bar" id="bar">
+      <label class="cmdwrap">
+        <span>jq</span>
+        <input class="cmd" id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="jq filter" value=".">
+      </label>
+      <div class="flags" role="group" aria-label="Options">
+        <button type="button" class="flag" data-f="c" aria-pressed="false" title="Compact output">-c</button>
+        <button type="button" class="flag" data-f="r" aria-pressed="false" title="Raw string output">-r</button>
+        <button type="button" class="flag" data-f="s" aria-pressed="false" title="Slurp documents into an array">-s</button>
+        <button type="button" class="flag" data-f="n" aria-pressed="false" title="Null input">-n</button>
+      </div>
+      <button class="primary" type="submit" title="Ctrl/⌘ + Enter to run">Run</button>
       <details id="help">
         <summary>Supported filters</summary>
         <div class="helpbody">
@@ -149,29 +136,19 @@ about: >-
           <p><code>def</code>, <code>label</code>/<code>break</code>, <code>input</code>/<code>inputs</code>, <code>$__loc__</code>, streaming, SQL-style and most date functions. Object keys that look like integers are shown first (a browser quirk).</p>
         </div>
       </details>
-    </div>
-    <form class="bar" id="bar">
-      <label class="cmdwrap">
-        <span>jq</span>
-        <input class="cmd" id="cmd" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="jq filter" value=".">
-      </label>
-      <div class="flags" role="group" aria-label="Options">
-        <button type="button" class="flag" data-f="c" aria-pressed="false" title="Compact output">-c</button>
-        <button type="button" class="flag" data-f="r" aria-pressed="false" title="Raw string output">-r</button>
-        <button type="button" class="flag" data-f="s" aria-pressed="false" title="Slurp documents into an array">-s</button>
-        <button type="button" class="flag" data-f="n" aria-pressed="false" title="Null input">-n</button>
-      </div>
-      <button class="primary" type="submit">Run</button>
     </form>
     <div class="panes">
       <div class="pane">
-        <div class="pane-header"><b>JSON</b><span id="srcinfo"></span></div>
-        <pre id="src" tabindex="0" aria-label="Source JSON"></pre>
+        <div class="pane-header">
+          <label for="src">JSON input</label><span id="srcinfo"></span>
+          <button class="small" id="sample" type="button">Load sample</button>
+        </div>
+        <textarea id="src" aria-describedby="srcinfo" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" placeholder="Paste JSON here"></textarea>
       </div>
       <div class="pane">
         <div class="pane-header">
           <b>Result</b><span id="status" role="status"></span>
-          <button class="small" id="copy" type="button">Copy</button>
+          <button class="small" id="copy" type="button" disabled>Copy</button>
         </div>
         <pre id="out" tabindex="0" aria-label="Filter result"></pre>
       </div>

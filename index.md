@@ -151,7 +151,7 @@ sections:
         icon: 🔎
         tags: [dev]
         content: >-
-          Query and transform JSON with jq filters in your browser.
+          Paste JSON and run jq filters in your browser without saving a file.
         actions:
           - label: Open
             url: /vibelets/webjq

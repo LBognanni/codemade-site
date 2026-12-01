@@ -3,6 +3,11 @@ import { evaluate, JqError, parse, short, type } from './interpreter.js';
 
 const app = document.querySelector('.webjq');
 const $ = id => app.querySelector(`#${id}`);
+const editor = $('src');
+const sourceInfo = $('srcinfo');
+const out = $('out');
+const status = $('status');
+const copyButton = $('copy');
 const store = {
   get(key) {
     try { return localStorage.getItem(`webjq.${key}`); }
@@ -59,7 +64,6 @@ const flags = { c: false, r: false, s: false, n: false };
 const savedHistory = readStoredJson('hist');
 const history = Array.isArray(savedHistory) ? savedHistory : [];
 let historyIndex = -1;
-let docs = [];
 let lastText = '';
 
 function readStoredJson(key) {
@@ -67,40 +71,16 @@ function readStoredJson(key) {
   catch { return null; }
 }
 
-function showWorkspace(open) {
-  $('paste').hidden = open;
-  $('work').hidden = !open;
-  app.classList.toggle('vibelet-compact', !open);
-}
-
-function loadInput(raw) {
-  docs = parseDocs(raw);
-  const text = docs.map(doc => JSON.stringify(doc, null, 2)).join('\n');
-  $('src').innerHTML = text.length < 800000 ? highlight(text) : escapeHtml(text);
-  const inputType = docs.length === 1 ? type(docs[0]) : `${docs.length} documents`;
-  $('srcinfo').textContent = `${inputType} · ${formatBytes(new Blob([raw]).size)}`;
-  showWorkspace(true);
-}
-
-function continueToWorkspace() {
-  const raw = $('json').value;
-  try {
-    loadInput(raw);
-  } catch (error) {
-    $('pmsg').textContent = error.message;
-    return;
-  }
-  $('pmsg').textContent = '';
-  if (raw.length < 2e6) store.set('json', raw);
-  $('cmd').focus();
-  run();
+function showError(label, message) {
+  out.innerHTML = `<span class="e">${escapeHtml(message)}</span>`;
+  status.textContent = label;
+  lastText = '';
+  copyButton.disabled = true;
 }
 
 function run() {
   const command = $('cmd').value;
   const filter = command.trim() || '.';
-  const out = $('out');
-  const status = $('status');
   store.set('cmd', command);
   if (filter !== '.' && history[0] !== filter) {
     history.unshift(filter);
@@ -109,13 +89,33 @@ function run() {
   }
   historyIndex = -1;
 
+  const raw = editor.value;
+  let docs;
+  editor.removeAttribute('aria-invalid');
+  try {
+    docs = parseDocs(raw);
+  } catch (error) {
+    if (!flags.n) {
+      editor.setAttribute('aria-invalid', 'true');
+      sourceInfo.textContent = raw.trim() ? 'Invalid JSON' : 'No input';
+      showError('input error', error.message);
+      return;
+    }
+  }
+  if (docs && raw.length < 2e6) store.set('json', raw);
+
+  if (flags.n) {
+    sourceInfo.textContent = 'Ignored with -n';
+  } else {
+    const inputType = docs.length === 1 ? type(docs[0]) : `${docs.length} documents`;
+    sourceInfo.textContent = `${inputType} · ${formatBytes(new Blob([raw]).size)}`;
+  }
+
   let ast;
   try {
     ast = parse(filter);
   } catch (error) {
-    out.innerHTML = `<span class="e">${escapeHtml(`jq: syntax error: ${error.message}`)}</span>`;
-    status.textContent = 'syntax error';
-    lastText = '';
+    showError('syntax error', `jq: syntax error: ${error.message}`);
     return;
   }
 
@@ -149,25 +149,34 @@ function run() {
   }
   out.innerHTML = html.length ? html.join('\n') : '<span class="empty">(no output)</span>';
   lastText = plain.join('\n');
+  copyButton.disabled = plain.length === 0;
   status.textContent = `${count} result${count === 1 ? '' : 's'} · ${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms${errorText ? ' · error' : ''}`;
 }
 
-$('go').addEventListener('click', continueToWorkspace);
 $('sample').addEventListener('click', () => {
-  $('json').value = SAMPLE;
-  $('pmsg').textContent = '';
-  if (!store.get('cmd')) $('cmd').value = EXAMPLES[0];
-  $('json').focus();
+  editor.value = SAMPLE;
+  run();
+  editor.focus();
 });
-$('json').addEventListener('keydown', event => {
+editor.addEventListener('focus', () => {
+  // Wait for the browser to place the caret on the click that focused the editor.
+  requestAnimationFrame(() => {
+    if (document.activeElement === editor) editor.select();
+  });
+}, { once: true });
+editor.addEventListener('input', () => {
+  editor.removeAttribute('aria-invalid');
+  sourceInfo.textContent = '';
+  out.textContent = '';
+  status.textContent = 'Run to update';
+  lastText = '';
+  copyButton.disabled = true;
+});
+editor.addEventListener('keydown', event => {
   if (event.key === 'Enter' && (event.ctrlKey || event.metaKey)) {
     event.preventDefault();
-    continueToWorkspace();
+    run();
   }
-});
-$('edit').addEventListener('click', () => {
-  showWorkspace(false);
-  $('json').focus();
 });
 $('bar').addEventListener('submit', event => {
   event.preventDefault();
@@ -198,7 +207,6 @@ for (const button of app.querySelectorAll('.flag')) {
   });
 }
 
-const copyButton = $('copy');
 copyButton.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(lastText);
@@ -227,12 +235,7 @@ document.addEventListener('click', event => {
 });
 
 const savedCommand = store.get('cmd');
-if (savedCommand) $('cmd').value = savedCommand;
 const savedInput = store.get('json');
-if (savedInput) {
-  $('json').value = savedInput;
-  try {
-    loadInput(savedInput);
-    run();
-  } catch { /* Leave invalid saved input in the editor so it can be corrected. */ }
-}
+editor.value = savedInput ?? SAMPLE;
+$('cmd').value = savedCommand ?? (savedInput === null ? EXAMPLES[0] : '.');
+run();
