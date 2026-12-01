@@ -6,10 +6,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default function processJavaScript() {
   return build({
-    entryPoints: [path.join(__dirname, '../assets/js/main.js')],
+    entryPoints: {
+      app: path.join(__dirname, '../assets/js/main.js'),
+      webjq: path.join(__dirname, '../assets/js/webjq/ui.js')
+    },
     bundle: true,
     minify: process.env.NODE_ENV === 'production',
-    outfile: path.join(__dirname, '../assets/js/app.js'),
+    outdir: path.join(__dirname, '../assets/js'),
     target: 'es2020'
   });
 }

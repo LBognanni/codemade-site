@@ -13,6 +13,7 @@ export default function(eleventyConfig) {
   // Build the site assets before Eleventy copies them to the output directory.
   eleventyConfig.on('eleventy.before', processSass);
   eleventyConfig.on('eleventy.before', processJavaScript);
+  eleventyConfig.addWatchTarget('assets/js/webjq/');
   eleventyConfig.ignores.add('tests/**');
   eleventyConfig.addPlugin(syntaxHighlight);
 
@@ -38,6 +39,7 @@ export default function(eleventyConfig) {
   // Pass through files
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("assets/js/app.js");
+  eleventyConfig.addPassthroughCopy("assets/js/webjq.js");
   eleventyConfig.addPassthroughCopy("assets/css/*.css");
   eleventyConfig.addPassthroughCopy({ "_css/style.css": "css/style.css" });
   eleventyConfig.addPassthroughCopy("{,!(_site)!(_site2)/**/}*.png");

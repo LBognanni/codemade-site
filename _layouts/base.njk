@@ -69,10 +69,12 @@
     </head>
     <body>
         {{ content | safe }}
+        {% if analytics != false %}
         <script>
         window.cmParams = { tenant: "codemade" };
         </script>
         <script defer src="https://stats.codemade.net/track.js"></script>
+        {% endif %}
         <script defer src="/assets/js/app.js"></script>
     </body>
 </html>

@@ -147,6 +147,14 @@ sections:
         actions:
           - label: Open
             url: /vibelets/json-to-yaml
+      - title: webjq
+        icon: 🔎
+        tags: [dev]
+        content: >-
+          Query and transform JSON with jq filters in your browser.
+        actions:
+          - label: Open
+            url: /vibelets/webjq
       - title: Git Branch Visualizer
         icon: 🌿
         tags: [dev]
