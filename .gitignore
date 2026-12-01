@@ -7,4 +7,11 @@ node_modules
 _site2/
 _css/style.css
 assets/js/app.js
+assets/js/git-branch-visualizer.js
+assets/js/image-to-base64.js
+assets/js/json-to-yaml.js
+assets/js/rent-vs-buy-uk.js
+assets/js/svg-to-png.js
+assets/js/terraform-state-viewer.js
 assets/js/webjq.js
+assets/js/webp-converter.js

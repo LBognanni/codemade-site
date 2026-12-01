@@ -1,6 +1,6 @@
 import { DateTime } from 'luxon';
 import processSass from './utils/css-processing.js';
-import processJavaScript from './utils/js-processing.js';
+import processJavaScript, { vibeletSlugs } from './utils/js-processing.js';
 import markdown from 'markdown-it';
 import markdownFigures from './utils/markdown-figures.js';
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
@@ -13,7 +13,10 @@ export default function(eleventyConfig) {
   // Build the site assets before Eleventy copies them to the output directory.
   eleventyConfig.on('eleventy.before', processSass);
   eleventyConfig.on('eleventy.before', processJavaScript);
-  eleventyConfig.addWatchTarget('assets/js/webjq/');
+  for (const slug of vibeletSlugs) {
+    eleventyConfig.addWatchTarget(`assets/js/${slug}/`);
+    eleventyConfig.addPassthroughCopy(`assets/js/${slug}.js`);
+  }
   eleventyConfig.ignores.add('tests/**');
   eleventyConfig.addPlugin(syntaxHighlight);
 
@@ -39,7 +42,6 @@ export default function(eleventyConfig) {
   // Pass through files
   eleventyConfig.addPassthroughCopy("images");
   eleventyConfig.addPassthroughCopy("assets/js/app.js");
-  eleventyConfig.addPassthroughCopy("assets/js/webjq.js");
   eleventyConfig.addPassthroughCopy("assets/css/*.css");
   eleventyConfig.addPassthroughCopy({ "_css/style.css": "css/style.css" });
   eleventyConfig.addPassthroughCopy("{,!(_site)!(_site2)/**/}*.png");

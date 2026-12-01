@@ -14,8 +14,6 @@ about: >-
   YAML on the fly. Paste your JSON on the left and the YAML output updates instantly on the
   right, with clear error messages if the input isn't valid JSON.
 ---
-{% raw %}
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <style>
   .j2y { display: flex; flex-direction: column; min-height: 60vh; }
   .j2y .vibelet-toolbar {
@@ -112,54 +110,4 @@ about: >-
 
 </div>
 
-<script>
-  const input = document.getElementById('input');
-  const output = document.getElementById('output');
-  const status = document.getElementById('status');
-  const clearBtn = document.getElementById('clearBtn');
-  const copyBtn = document.getElementById('copyBtn');
-
-  function convert() {
-    const text = input.value.trim();
-    if (!text) {
-      output.textContent = '';
-      output.classList.remove('error-text');
-      status.textContent = 'Paste JSON on the left';
-      status.className = 'vstatus';
-      return;
-    }
-    try {
-      const parsed = JSON.parse(text);
-      const yaml = jsyaml.dump(parsed, { indent: 2, lineWidth: -1 });
-      output.textContent = yaml;
-      output.classList.remove('error-text');
-      status.textContent = 'Valid JSON — converted';
-      status.className = 'vstatus ok';
-    } catch (e) {
-      output.textContent = 'Invalid JSON:\n' + e.message;
-      output.classList.add('error-text');
-      status.textContent = 'Invalid JSON';
-      status.className = 'vstatus error';
-    }
-  }
-
-  input.addEventListener('input', convert);
-
-  clearBtn.addEventListener('click', () => {
-    input.value = '';
-    convert();
-    input.focus();
-  });
-
-  copyBtn.addEventListener('click', () => {
-    if (!output.textContent) return;
-    navigator.clipboard.writeText(output.textContent).then(() => {
-      const old = copyBtn.textContent;
-      copyBtn.textContent = 'Copied';
-      setTimeout(() => (copyBtn.textContent = old), 1200);
-    });
-  });
-
-  convert();
-</script>
-{% endraw %}
+<script src="/assets/js/json-to-yaml.js" defer></script>

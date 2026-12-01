@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "build": "NODE_ENV=production npx @11ty/eleventy",
-    "test": "npm run test:webjq",
+    "test": "node --test \"tests/**/*.unit.js\"",
     "test:webjq": "node --test \"tests/webjq/*.unit.js\"",
     "start": "npx @11ty/eleventy --serve",
     "debug": "DEBUG=* npx @11ty/eleventy",
@@ -22,5 +22,8 @@
     "esbuild": "^0.28.1",
     "markdown-it": "^14.1.0",
     "sass": "^1.85.1"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
   }
 }
