@@ -1,14 +1,14 @@
 ---
-title: Analog and digital clock for Windows 10 and 11 - CodeMade Clock
+title: Analog and digital clock for macOS, Linux and Windows - CodeMade Clock
 description: >-
-  A free, open source analog and digital clock for Windows 10 and 11 that stays on top of your other windows. Includes 10 crisp, scalable skins.
+  A free, open source analog and digital clock for macOS, Linux, and Windows 10 and 11 that stays on top of your other windows. Includes 10 crisp, scalable skins.
 image: images/hero-clocks.png
 software:
   name: CodeMade Clock
-  description: A beautiful, customizable analog and digital clock for Windows that always stays on top of other windows.
+  description: A beautiful, customizable analog and digital clock for macOS, Linux, and Windows that always stays on top of other windows.
   category: UtilitiesApplication
   os: Windows 10, Windows 11
-  download: https://github.com/LBognanni/CodeMadeClock/releases/latest/download/clock-setup.exe
+  download: https://github.com/LBognanni/CodeMadeClockAvalonia/releases/latest
 sections:
   - section_id: features
     type: section_content
@@ -21,19 +21,27 @@ sections:
       Even when you have reminders set, time just slips by and "just five minutes" turns into an hour.
       Sometimes the simplest solution is also the best one!
        
-      Clock is a beautiful, customizable analog clock for Windows that always stays on top of other windows so you always know what time it is! 
+      Clock is a beautiful, customizable analog clock that always stays on top of other windows so you always know what time it is! 
 
 
       * **10 different skins:** 8 analog and 2 digital ones
 
       * **Super-Scalable** None of that grainy and pixelated stuff, enjoy Clock's beautiful skins at any size. Zoom in or out as much as you like!
+
+      * **Enjoy it on any computer** Whether you use Windows, Linux, or macOS, Clock is supported on your platform!
       
       * 🍺 Free and [💝 open source](https://github.com/LBognanni/CodeMadeClock/)
 
     actions:
-      - label: 🔽 Download now (for Windows)
+      - label: 🔽 Download now
         primary: true
-        url: https://github.com/LBognanni/CodeMadeClock/releases/latest/download/clock-setup.exe
+        url: https://github.com/LBognanni/CodeMadeClock/releases/latest
+        # Swaps in the file for the visitor's OS (regexes on the release file names)
+        os_download:
+          repo: LBognanni/CodeMadeClockAvalonia
+          windows: '^clock-setup\.exe$'
+          macos: '^CodeMade Clock\.dmg$'
+          linux: '^CodeMade\.Clock\.AppImage$'
       - label: 🌚 Midnight Express
         url: '#midnight'     
       - label: ☕ Buy me a coffee
@@ -92,12 +100,6 @@ sections:
           Thanks! You can can donate any amound via the button below. If you have not already done so, you can also buy [Midnight Express](#midnight)
            
           <a class="button primary" href="https://buymeacoffee.com/codemade">☕ Buy me a coffee</a>
-      - question: What Windows&reg; versions is Clock compatible with?
-        answer: >-
-          Clock supports any Windows version starting from Windows 10 build 17763, also known as [October 2018 update](https://en.wikipedia.org/wiki/Windows_10,_version_1809).<br>
-          This means that you should have no problem if you're running Windows 10 or 11 and have automatic updates turned on.
-      - question: Will you make a version for Mac or Linux?
-        answer: >-
-          Unfortunately, I have no plan to do this at the moment. Clock is tightly tied to various Windows-only technologies such as GDIPlus and Windows Forms and it would look more like a rewrite than a simple change.
+
 layout: landing
 ---
