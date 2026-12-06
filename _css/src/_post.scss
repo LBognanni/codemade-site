@@ -125,16 +125,16 @@
 }
 .post-page-content img {
   max-width: 100%;
-  border-radius: var(--radius);
+  border-radius: min(var(--radius), 2%);
   border: 1px solid var(--border);
-  margin: 1rem 0;
+  margin: 1rem auto;
   display: block;
 }
 .post-page-content figure {
   margin: 1.5rem 0;
 }
 .post-page-content figure img {
-  margin: 0;
+  margin: 0 auto;
 }
 .post-page-content figcaption {
   margin-top: 0.5rem;
@@ -146,6 +146,7 @@
 .post-image-expand {
   display: block;
   max-width: 100%;
+  margin: 0 auto;
   padding: 0;
   border: 0;
   border-radius: var(--radius);
