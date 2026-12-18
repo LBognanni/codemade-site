@@ -10,6 +10,7 @@ layout: post
 tags:
   - ai coding
   - personal software
+  - linux
 ---
 
 ## A story about moving homes

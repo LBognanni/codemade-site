@@ -9,6 +9,7 @@ image: images/imageviewer-crossplatform.webp
 layout: post
 tags:
   - product updates
+  - linux
 ---
 
 [ImageViewer](/imageviewer/) started as my answer to a slow, chatty Windows Photos app: open a folder, get out of the way, show me the pictures. It did that well, but only on Windows.

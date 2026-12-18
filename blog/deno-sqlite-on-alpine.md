@@ -10,6 +10,7 @@ layout: post
 tags:
   - deno
   - docker
+  - linux
 ---
 
 Deno's built-in SQLite module is a fantastic way to integrate a lightweight database into your Deno applications.

@@ -7,6 +7,8 @@ date: '2026-12-06'
 thumb_image: /images/clocks-sm.webp
 image: /images/clocks.webp
 layout: post
+tags:
+  - linux
 ---
 
 Following on from [the modernisation of ImageViewer](/blog/imageviewer-2-cross-platform), CodeMade Clock has finally received the same treatment! 

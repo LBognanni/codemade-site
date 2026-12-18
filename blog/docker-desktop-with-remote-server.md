@@ -10,6 +10,7 @@ layout: post
 tags:
   - docker
   - windows
+  - linux
 ---
 
 Docker is an essential tool for developers. It allows you to run applications in isolated containers, making it easy to manage dependencies and run the same code in different environments. 
