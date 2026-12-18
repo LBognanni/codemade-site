@@ -68,6 +68,9 @@ This time, thankfully, it was different, and we settled on an approach I actuall
 
 ### A plan becomes an app 🎉
 
+![FastTab architecture: X11 daemon, shared Zig code, KWin effect](/images/fasttab-architecture.webp)
+
+
 After about a day of churning, FastTab `0.0.14` is ready to use. It now works on X11 as a background daemon, and on Wayland as a KWin plugin. 
 
 It's still **super-fast**, it **looks much better** than the stock task switcher, and it keeps all the nice **quality of life** features I rely on.
