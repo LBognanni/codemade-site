@@ -9,6 +9,7 @@ image: /images/clocks.webp
 layout: post
 tags:
   - linux
+  - product updates
 ---
 
 Following on from [the modernisation of ImageViewer](/blog/imageviewer-2-cross-platform), CodeMade Clock has finally received the same treatment! 

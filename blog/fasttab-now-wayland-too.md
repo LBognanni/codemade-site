@@ -10,6 +10,7 @@
   tags:
     - fasttab
     - linux
+    - product updates
 ---
 
 FastTab, the super-fast task switcher for X11, now runs on Wayland in KDE Plasma.
